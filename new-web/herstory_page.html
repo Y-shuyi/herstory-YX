@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herstory - 共创她历史</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #E91E8C;
+            --pink-light: #F5A3D0;
+            --orange: #F4A261;
+            --yellow: #F9D423;
+            --gradient: linear-gradient(135deg, #E91E8C 0%, #F4A261 50%, #F9D423 100%);
+            --gradient-text: linear-gradient(90deg, #E91E8C 0%, #F4A261 100%);
+            --dark: #1a1a1a;
+            --light: #FFFBF5;
+            --gray: #666;
+            --gray-light: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(233,30,140,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(249,212,35,0.1) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-logo {
+            width: 140px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* Section Title */
+        .section-label {
+            font-size: 0.85rem;
+            color: var(--pink);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 48px;
+        }
+
+        /* Pain Points Section */
+        .pain-points {
+            background: #fff;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .pain-item {
+            text-align: center;
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: var(--gray-light);
+        }
+
+        .pain-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .pain-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .pain-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .solution-box {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--gradient);
+            border-radius: 16px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .solution-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .solution-box p {
+            opacity: 0.9;
+        }
+
+        /* Data Section - 27% vs 80% */
+        .data-section {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .data-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .data-item {
+            text-align: center;
+            padding: 48px 32px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .data-number {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .data-number.pink {
+            color: var(--pink);
+        }
+
+        .data-number.yellow {
+            color: var(--yellow);
+        }
+
+        .data-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .data-insight {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .data-insight p {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .data-insight .highlight {
+            color: var(--pink-light);
+            font-weight: 500;
+        }
+
+        .data-source {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+            margin-top: 32px;
+        }
+
+        /* Achievement Section */
+        .achievement {
+            background: #fff;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .achievement-item {
+            text-align: center;
+            padding: 32px 16px;
+            border-radius: 16px;
+            background: var(--gray-light);
+        }
+
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .achievement-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .achievement-highlight {
+            margin-top: 48px;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(233,30,140,0.08) 0%, rgba(249,212,35,0.08) 100%);
+            border-radius: 16px;
+            border-left: 4px solid var(--pink);
+        }
+
+        .achievement-highlight-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .achievement-highlight h3 {
+            font-size: 1.3rem;
+        }
+
+        .growth-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient);
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .city-list {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .city-tag {
+            padding: 8px 16px;
+            background: var(--gray-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Co-living Section */
+        .coliving {
+            background: var(--light);
+        }
+
+        .coliving-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 64px;
+        }
+
+        .coliving-intro p {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .coliving-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .coliving-feature {
+            padding: 40px 32px;
+            background: #fff;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+
+        .coliving-feature:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 24px;
+        }
+
+        .coliving-feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .coliving-feature p {
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* Collaboration Section */
+        .collaboration {
+            background: #fff;
+        }
+
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .collab-item {
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: var(--gray-light);
+            text-align: center;
+        }
+
+        .collab-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .collab-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .collab-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .collab-cta {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(233,30,140,0.08) 0%, rgba(249,212,35,0.08) 100%);
+            border-radius: 16px;
+        }
+
+        .collab-cta h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .collab-needs {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .need-tag {
+            padding: 12px 24px;
+            background: #fff;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            color: var(--dark);
+            border: 1px solid rgba(233,30,140,0.2);
+        }
+
+        /* Roadmap Section */
+        .roadmap {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .roadmap-item {
+            padding: 32px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .roadmap-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .roadmap-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-content p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .roadmap-full {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(233,30,140,0.15) 0%, rgba(249,212,35,0.1) 100%);
+        }
+
+        .roadmap-full h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Footer / Find Us */
+        .footer {
+            background: var(--light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 80px;
+            margin-bottom: 32px;
+        }
+
+        .find-us-img {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 16px;
+            margin-bottom: 32px;
+        }
+
+        .footer-cta {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .footer-cta .gradient-text {
+            font-weight: 600;
+        }
+
+        .footer-thanks {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 64px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                gap: 32px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .pain-grid,
+            .coliving-features,
+            .collab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .data-highlight {
+                grid-template-columns: 1fr;
+            }
+
+            .data-number {
+                font-size: 4rem;
+            }
+
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-highlight-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="images/colored的副本.png" alt="Herstory" class="hero-logo">
+            <h1>TOGETHER WE WRITE HERSTORY</h1>
+            <p class="hero-tagline">华语女性科技学习互助社区</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">2023</div>
+                    <div class="hero-stat-label">创立</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10,000+</div>
+                    <div class="hero-stat-label">社群成员与支持者</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">6+2</div>
+                    <div class="hero-stat-label">线下+线上共学</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="pain-points">
+        <div class="container">
+            <p class="section-label">WHY WE EXIST</p>
+            <h2 class="section-title">我们想解决的问题</h2>
+            <div class="pain-grid fade-in">
+                <div class="pain-item">
+                    <div class="pain-icon">📚</div>
+                    <h3 class="pain-title">资源碎片化</h3>
+                    <p class="pain-desc">网上学习资料太散，一个人学容易放弃</p>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">💰</div>
+                    <h3 class="pain-title">门槛高</h3>
+                    <p class="pain-desc">线下课程贵，缺少归属感</p>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">🚪</div>
+                    <h3 class="pain-title">参与壁垒</h3>
+                    <p class="pain-desc">女性在前沿科技领域参与门槛更高</p>
+                </div>
+            </div>
+            <div class="solution-box fade-in">
+                <h3>我们的答案</h3>
+                <p>有人教、有人陪、还能交到真朋友</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data: 27% vs 80% -->
+    <section class="data-section">
+        <div class="container">
+            <p class="section-label" style="color: var(--pink-light);">THE GAP</p>
+            <h2 class="section-title" style="color: #fff;">女性在哪里？</h2>
+            <div class="data-highlight fade-in">
+                <div class="data-item">
+                    <div class="data-number pink">27%</div>
+                    <p class="data-label">前沿科技行业女性从业者占比<br>且多集中在非技术岗位</p>
+                </div>
+                <div class="data-item">
+                    <div class="data-number yellow">80%</div>
+                    <p class="data-label">女性消费决策影响力</p>
+                </div>
+            </div>
+            <div class="data-insight fade-in">
+                <p>掌握 <span class="highlight">80%</span> 消费决策的群体，<br>在行业中只占 <span class="highlight">27%</span></p>
+                <p>华语区女性由于文化、语言、技术壁垒，这个比例可能<strong>更低</strong>。</p>
+                <p style="margin-top: 24px; font-weight: 500;">这是问题，也是机会。<br>我们想帮更多女性进入这个赛道。</p>
+            </div>
+            <p class="data-source">数据来源：BCG, 2023</p>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="achievement">
+        <div class="container">
+            <p class="section-label">WHAT WE'VE DONE</p>
+            <h2 class="section-title">我们做到了什么</h2>
+            <div class="achievement-grid fade-in">
+                <div class="achievement-item">
+                    <div class="achievement-number">10,000+</div>
+                    <p class="achievement-label">社群成员与支持者</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number">40+</div>
+                    <p class="achievement-label">累计活动</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number">80+</div>
+                    <p class="achievement-label">Demo项目</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-number">8</div>
+                    <p class="achievement-label">共学期数</p>
+                </div>
+            </div>
+            <div class="achievement-highlight fade-in">
+                <div class="achievement-highlight-content">
+                    <div>
+                        <h3>线下共居规模：20人 → 55人</h3>
+                        <p style="color: var(--gray);">5月清迈 → 12月上海</p>
+                    </div>
+                    <div class="growth-badge">半年增长 175%</div>
+                </div>
+            </div>
+            <div class="city-list fade-in">
+                <span class="city-tag">广州</span>
+                <span class="city-tag">清迈</span>
+                <span class="city-tag">大理</span>
+                <span class="city-tag">曼谷</span>
+                <span class="city-tag">上海</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Co-living Model -->
+    <section class="coliving">
+        <div class="container">
+            <p class="section-label">HOW WE DO IT</p>
+            <h2 class="section-title">共居共学，如何赋能？</h2>
+            <div class="coliving-intro fade-in">
+                <p>Women Web3 Wave = 6-7天线下共居共学营<br>白天学习，晚上共创，住在一起，学在一起</p>
+            </div>
+            <div class="coliving-features fade-in">
+                <div class="coliving-feature">
+                    <div class="feature-icon">🎮</div>
+                    <h3>先好玩，再深入</h3>
+                    <p>游戏化设计降低门槛，先上手、有信心，再往深里走</p>
+                </div>
+                <div class="coliving-feature">
+                    <div class="feature-icon">🤝</div>
+                    <h3>让她们自己做主</h3>
+                    <p>活动组、订餐组、健身组，学员投票决定，共建共治</p>
+                </div>
+                <div class="coliving-feature">
+                    <div class="feature-icon">💡</div>
+                    <h3>社群要有信仰</h3>
+                    <p>不只是技能培训，是建立"我可以"的信念</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section class="collaboration">
+        <div class="container">
+            <p class="section-label">PARTNER WITH US</p>
+            <h2 class="section-title">合作价值</h2>
+            <div class="collab-grid fade-in">
+                <div class="collab-item">
+                    <div class="collab-icon">🎯</div>
+                    <h3>精准触达</h3>
+                    <p>8,000+ 高质量女性用户<br>高学历、有消费力、对新事物开放</p>
+                </div>
+                <div class="collab-item">
+                    <div class="collab-icon">🔗</div>
+                    <h3>深度互动</h3>
+                    <p>6-7天沉浸式接触<br>不是刷过就忘，是真正建立认知</p>
+                </div>
+                <div class="collab-item">
+                    <div class="collab-icon">✨</div>
+                    <h3>社会价值</h3>
+                    <p>女性科技赋能<br>品牌叙事与社会责任的结合点</p>
+                </div>
+            </div>
+            <div class="collab-cta fade-in">
+                <h3>我们需要的支持</h3>
+                <div class="collab-needs">
+                    <span class="need-tag">💰 资金支持</span>
+                    <span class="need-tag">📣 传播资源</span>
+                    <span class="need-tag">🤝 合作背书</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="roadmap">
+        <div class="container">
+            <p class="section-label" style="color: var(--pink-light);">2026 ROADMAP</p>
+            <h2 class="section-title" style="color: #fff;">下一步计划</h2>
+            <div class="roadmap-grid fade-in">
+                <div class="roadmap-item">
+                    <div class="roadmap-count">3</div>
+                    <div class="roadmap-content">
+                        <h3>场线下共居共学</h3>
+                        <p>5月 · 9月 · 12月</p>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-count">3</div>
+                    <div class="roadmap-content">
+                        <h3>场线上中级共学</h3>
+                        <p>3月 · 7月 · 11月</p>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-count">1</div>
+                    <div class="roadmap-content">
+                        <h3>个 Hack House</h3>
+                        <p>11月，备战国际黑客松</p>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-count">1</div>
+                    <div class="roadmap-content">
+                        <h3>个 Pop-up City</h3>
+                        <p>为期1个月的女性×科技共创月</p>
+                    </div>
+                </div>
+                <div class="roadmap-item roadmap-full">
+                    <h3>+ 1个 Herstory 女性共居点 · 长期运营</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="container">
+
+            <img src="images/find us-new.png" alt="Find Us" class="find-us-img">
+
+        </div>
+    </section>
+
+    <script>
+        // Scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
